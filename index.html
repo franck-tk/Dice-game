@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+
+    <!-- css  -->
+    <link rel="stylesheet" href="./assets/css/style.css" />
+
+    <!-- favicon -->
+    <link
+      rel="shortcut icon"
+      href="./assets/images/dice-6.png"
+      type="image/x-icon"
+    />
+    <title>Dice Game | Interactive JavaScript Browser Game</title>
+
+    <!-- metadata  -->
+    <meta
+      name="description"
+      content="Play the classic Pig Dice Game built with pure JavaScript. Roll the dice, hold your score, and beat your opponent. A modern interactive browser game with sound effects and animations."
+    />
+    <meta name="author" content="Delfred Tene Fossi" />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Open Graph (LinkedIn / Facebook) -->
+    <meta
+      property="og:title"
+      content="Pig Dice Game - JavaScript Browser Game"
+    />
+    <meta
+      property="og:description"
+      content="A modern implementation of the Pig Dice Game using vanilla JavaScript with animations, sound effects, and responsive design."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="./assets/images/dice-6.png" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Pig Dice Game - JavaScript Browser Game"
+    />
+    <meta
+      name="twitter:description"
+      content="Roll the dice and reach 100 points first in this interactive browser game."
+    />
+  </head>
+  <body>
+    <header class="hidden">
+      <h1>Pig Dice Game - JavaScript Browser Game</h1>
+    </header>
+    <main>
+      <!-- animate loading before the game  -->
+      <div id="loader">
+        <div class="spinner"></div>
+        <div class="progress-container">
+          <div id="progress-bar"></div>
+        </div>
+        <p id="progress-text">Initialisation...0%</p>
+        <button id="btn-start" style="display: none">
+          <span>Start</span
+          ><img
+            src="./assets/images/play-1003-svgrepo-com.svg"
+            alt="Play icon"
+          />
+        </button>
+      </div>
+
+      <!-- player section  -->
+      <section class="player player--0 player--active">
+        <h2 class="name" id="name--0">Player 1</h2>
+        <p class="score" id="score--0">43</p>
+        <div class="current">
+          <p class="current-label">Current</p>
+          <p class="current-score" id="current--0">0</p>
+        </div>
+      </section>
+      <section class="player player--1">
+        <h2 class="name" id="name--1">Player 2</h2>
+        <p class="score" id="score--1">24</p>
+        <div class="current">
+          <p class="current-label">Current</p>
+          <p class="current-score" id="current--1">0</p>
+        </div>
+      </section>
+
+      <img
+        src="./assets/images/dice-5.png"
+        alt="Dice roll result for the Pig Dice Game"
+        class="dice"
+        loading="lazy"
+      />
+      <button class="btn btn--new" aria-label="Start a new game">
+        🔄 New game
+      </button>
+      <button class="btn btn--roll" aria-label="Roll the dice">
+        🎲 Roll dice
+      </button>
+      <button class="btn btn--hold" aria-label="Hold current score">
+        📥 Hold
+      </button>
+
+      <!-- description game  -->
+      <button id="btn-description">?</button>
+      <div class="modal">
+        <div class="description hidden">
+          <p>
+            The game has 2 players, playing in rounds. In each turn, a player
+            rolls a dice as many times as he whishes. Each result get added to
+            his ROUND score. But, if the player rolls a 1, all his ROUND score
+            gets lost. After that, it's the next player's turn. The player can
+            choose to 'Hold', which means that his ROUND score gets added to his
+            GLBAL score. After that, it's the next player's turn.
+          </p>
+        </div>
+        <div class="overlay-modal hidden"><p>Press ESC to close</p></div>
+      </div>
+    </main>
+    <!-- js file  -->
+    <script src="./assets/js/script.js"></script>
+
+    <!-- jsdelivery  -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "VideoGame",
+        "name": "Dice Game",
+        "author": {
+          "@type": "Person",
+          "name": "Todjoum Kemegne Franck Junior"
+        },
+        "applicationCategory": "Game",
+        "operatingSystem": "Web Browser"
+      }
+    </script>
+  </body>
+</html>
